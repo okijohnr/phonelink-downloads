@@ -7,6 +7,10 @@ laptop has no internet and the phone is nearby, it offers to connect. One click 
 
 You need Android 10 or newer (no root) and an Intel/AMD laptop with Wi-Fi and Bluetooth.
 
+| GNOME (Fedora) | Ubuntu |
+|---|---|
+| ![Phonelink window on GNOME](pictures/gnome-window.png) | ![Phonelink tray menu on Ubuntu](pictures/ubuntu-tray.png) |
+
 ## 1. Phone
 
 Open `phonelink.apk` on the phone and install it. Android asks you to allow installs from your
@@ -27,17 +31,26 @@ Download the file for your distro and run the command in the same folder:
 ## 3. Pair them
 
 1. Phone: open Phonelink, tap **Laptops**, then **Pair a laptop**.
-2. Laptop: open Phonelink from the application menu and choose **Pair with a phone…** in its tray menu.
-3. Say yes on the phone.
+2. Laptop: open Phonelink from the application menu and choose **Pair with a phone…**, in its tray menu or
+   its window.
+3. If you are asked, check that both show the same number, and say yes on the phone.
 
 You can pair several laptops. One is connected at a time.
 
 ## Good to know
 
-- **No tray icon** (plain GNOME, for example)? Pair the phone in the Bluetooth settings first, then use
-  `phonelink pair`, `phonelink connect` and `phonelink disconnect` in a terminal. GNOME is not tested yet.
+- **No tray icon** (GNOME on Fedora, Debian and Arch)? Phonelink opens as a window instead. Open it again from
+  the application menu whenever you need it. `phonelink pair`, `connect`, `disconnect` and `status` work in a
+  terminal.
+- **Settings:** connect without asking, go back to known Wi-Fi, mark the connection as limited, disconnect when
+  the phone's battery is low, and a monthly data limit.
 - **USB cable:** also install adb (`android-tools` on Arch and Fedora, `adb` on Debian and Ubuntu) and turn
   on USB debugging on the phone.
+- **Problems:** choose **Report a problem…** on the laptop or in the app. It collects logs in a text file and
+  removes names, addresses and visited sites. Look through it, then attach it to a
+  [new issue](https://github.com/okijohnr/phonelink-downloads/issues/new). Issues are public.
+- **New versions:** a small file in this repository says what the newest version is. The laptop looks at it once
+  a day (you can turn that off in its settings), the phone app when you open it.
 - **Update:** install the newer file the same way. With rpm-ostree:
   `rpm-ostree install --uninstall phonelink ./phonelink-NEW.rpm`, then restart.
 - **Remove:** `sudo pacman -R phonelink`, `sudo apt remove phonelink`, `sudo dnf remove phonelink` or
